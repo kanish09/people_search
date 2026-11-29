@@ -1,0 +1,65 @@
+<section class="page-head">
+  <p class="eyebrow">Your profile</p>
+  <h1>{{ hasListing() ? 'Update your listing' : 'List yourself' }}</h1>
+  <p class="lede">People searching by skill will see this name, trade, city, rate, and phone number.</p>
+</section>
+
+@if (loading()) {
+  <p class="muted">Loading your listing…</p>
+} @else {
+  <form class="listing-form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-grid">
+      <label>
+        Name
+        <input formControlName="name" />
+      </label>
+      <label>
+        Skill
+        <select formControlName="skill">
+          <option value="">Choose a skill</option>
+          @for (skill of skills(); track skill) {
+            <option [value]="skill">{{ skill }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        City
+        <input formControlName="location" placeholder="Where you work" />
+      </label>
+      <label>
+        Phone
+        <input formControlName="phone" />
+      </label>
+      <label>
+        Years of experience
+        <input type="number" min="0" max="60" formControlName="experienceYears" />
+      </label>
+      <label>
+        Daily rate (₹)
+        <input type="number" min="0" formControlName="dailyRate" />
+      </label>
+    </div>
+    <label>
+      What work you take
+      <textarea formControlName="bio" rows="4" maxlength="600" placeholder="Site work, furniture, house wiring…"></textarea>
+    </label>
+    <label class="check">
+      <input type="checkbox" formControlName="available" />
+      Available for work now
+    </label>
+    @if (error()) {
+      <p class="alert">{{ error() }}</p>
+    }
+    @if (notice()) {
+      <p class="notice">{{ notice() }}</p>
+    }
+    <div class="filter-actions">
+      <button class="btn" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Saving…' : (hasListing() ? 'Save changes' : 'Publish listing') }}
+      </button>
+      @if (hasListing()) {
+        <button class="btn ghost danger" type="button" (click)="remove()">Remove listing</button>
+      }
+    </div>
+  </form>
+}

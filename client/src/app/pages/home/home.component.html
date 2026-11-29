@@ -1,0 +1,72 @@
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">People for the work in front of you</p>
+    <h1>Find a carpenter, labourer, plumber, or other skilled person.</h1>
+    <p class="lede">
+      Search by trade and city, then call someone who is available for the job.
+    </p>
+  </div>
+
+  <form class="search-panel" [formGroup]="form" (ngSubmit)="search()">
+    <label>
+      Skill
+      <select formControlName="skill">
+        <option value="">Any skill</option>
+        @for (skill of skills(); track skill) {
+          <option [value]="skill">{{ skill }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      City
+      <input formControlName="location" placeholder="Chennai" />
+    </label>
+    <label>
+      Name or work
+      <input formControlName="q" placeholder="Door frames, wiring…" />
+    </label>
+    <button class="btn" type="submit">Search</button>
+  </form>
+  @if (error()) {
+    <p class="alert">{{ error() }}</p>
+  }
+</section>
+
+<section class="block">
+  <div class="section-head">
+    <h2>Trades</h2>
+    <a routerLink="/search">Browse everyone</a>
+  </div>
+  <div class="chips">
+    @for (skill of skills(); track skill) {
+      <button type="button" class="chip" (click)="searchSkill(skill)">{{ skill }}</button>
+    }
+  </div>
+</section>
+
+<section class="block">
+  <div class="section-head">
+    <h2>Cities</h2>
+  </div>
+  <div class="chips">
+    @for (place of places; track place) {
+      <button type="button" class="chip quiet" (click)="searchPlace(place)">{{ place }}</button>
+    }
+  </div>
+</section>
+
+<section class="block">
+  <div class="section-head">
+    <h2>Available now</h2>
+    <a routerLink="/search" [queryParams]="{ available: 'true' }">See all</a>
+  </div>
+  @if (featured().length) {
+    <div class="cards">
+      @for (worker of featured(); track worker._id) {
+        <app-worker-card [worker]="worker" />
+      }
+    </div>
+  } @else if (!error()) {
+    <p class="muted">No one is marked available yet.</p>
+  }
+</section>

@@ -1,0 +1,65 @@
+<section class="page-head">
+  <p class="eyebrow">Directory</p>
+  <h1>Search skilled people</h1>
+</section>
+
+<form class="filter-bar" [formGroup]="form" (ngSubmit)="apply()">
+  <label>
+    Skill
+    <select formControlName="skill">
+      <option value="">Any skill</option>
+      @for (skill of skills(); track skill) {
+        <option [value]="skill">{{ skill }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    City
+    <input formControlName="location" placeholder="City or area" />
+  </label>
+  <label>
+    Keyword
+    <input formControlName="q" placeholder="Name or kind of work" />
+  </label>
+  <label>
+    Status
+    <select formControlName="available">
+      <option value="">Anyone</option>
+      <option value="true">Available now</option>
+      <option value="false">Booked</option>
+    </select>
+  </label>
+  <div class="filter-actions">
+    <button class="btn" type="submit">Search</button>
+    <button class="btn ghost" type="button" (click)="clear()">Clear</button>
+  </div>
+</form>
+
+@if (error()) {
+  <p class="alert">{{ error() }}</p>
+} @else if (loading()) {
+  <p class="muted">Searching…</p>
+} @else if (!results().length) {
+  <div class="empty">
+    <h2>No one matches that search</h2>
+    <p>Try another skill or city, or clear the filters.</p>
+  </div>
+} @else {
+  <p class="result-count">{{ total() }} {{ total() === 1 ? 'person' : 'people' }}</p>
+  <div class="cards">
+    @for (worker of results(); track worker._id) {
+      <app-worker-card [worker]="worker" />
+    }
+  </div>
+  @if (pages() > 1) {
+    <div class="pager">
+      <button type="button" class="btn ghost" [disabled]="page() <= 1" (click)="goTo(page() - 1)">
+        Previous
+      </button>
+      <span>Page {{ page() }} of {{ pages() }}</span>
+      <button type="button" class="btn ghost" [disabled]="page() >= pages()" (click)="goTo(page() + 1)">
+        Next
+      </button>
+    </div>
+  }
+}

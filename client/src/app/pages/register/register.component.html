@@ -1,0 +1,31 @@
+<section class="auth-card">
+  <p class="eyebrow">Join the directory</p>
+  <h1>Create an account</h1>
+  <p class="lede">After this you can list yourself so others can find you by skill.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Full name
+      <input formControlName="name" autocomplete="name" />
+    </label>
+    <label>
+      Email
+      <input type="email" formControlName="email" autocomplete="email" />
+    </label>
+    <label>
+      Phone
+      <input formControlName="phone" autocomplete="tel" />
+    </label>
+    <label>
+      Password
+      <input type="password" formControlName="password" autocomplete="new-password" />
+    </label>
+    @if (error()) {
+      <p class="alert">{{ error() }}</p>
+    }
+    <button class="btn" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Creating…' : 'Create account' }}
+    </button>
+  </form>
+  <p class="switch">Already registered? <a routerLink="/login">Sign in</a></p>
+</section>

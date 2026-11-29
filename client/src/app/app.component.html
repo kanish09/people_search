@@ -1,0 +1,27 @@
+<div class="shell">
+  <header class="topbar">
+    <a routerLink="/" class="brand">
+      <span class="mark" aria-hidden="true">Sf</span>
+      <span>SkillFind</span>
+    </a>
+    <nav>
+      <a routerLink="/search" routerLinkActive="active">Find people</a>
+      @if (auth.user(); as user) {
+        <a routerLink="/listing" routerLinkActive="active">My listing</a>
+        <span class="who">{{ user.name }}</span>
+        <button type="button" class="text-btn" (click)="logout()">Sign out</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active">Sign in</a>
+        <a routerLink="/register" class="btn btn-small">Create account</a>
+      }
+    </nav>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+
+  <footer>
+    <p>SkillFind lists people by the work they do — labour, carpentry, electrical, plumbing, and more.</p>
+  </footer>
+</div>

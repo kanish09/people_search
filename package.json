@@ -1,0 +1,13 @@
+{
+  "name": "people-search",
+  "private": true,
+  "description": "MEAN app for finding people by trade skill",
+  "scripts": {
+    "server": "npm start --prefix server",
+    "client": "npm start --prefix client",
+    "dev": "concurrently -n api,web -c blue,green \"npm run server\" \"npm run client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

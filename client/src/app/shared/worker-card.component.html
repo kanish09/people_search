@@ -1,0 +1,12 @@
+<a class="person-card" [routerLink]="['/people', worker._id]">
+  <div class="card-top">
+    <span class="skill">{{ worker.skill }}</span>
+    <span class="status" [class.off]="!worker.available">
+      {{ worker.available ? 'Available' : 'Booked' }}
+    </span>
+  </div>
+  <h3>{{ worker.name }}</h3>
+  <p class="meta">{{ worker.location }} · {{ worker.experienceYears }} years</p>
+  <p class="bio">{{ worker.bio }}</p>
+  <p class="rate">₹{{ worker.dailyRate | number: '1.0-0' }} <span>/ day</span></p>
+</a>
